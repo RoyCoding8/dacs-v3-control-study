@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dacs-benchmark"
+version = "3.0.0"
+description = "Delegated Authority Control Suite (DACS v3.0): benchmark runner and analysis package"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.50.0",
+    "rich>=13.9.0",
+    "tenacity>=9.0.0",
+]
+
+[project.scripts]
+dacs-run = "dacs.runner:main"
+dacs-analyze = "dacs.analyze:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
